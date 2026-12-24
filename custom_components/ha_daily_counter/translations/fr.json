@@ -38,9 +38,9 @@
       },
       "first_trigger_state": {
         "title": "Sélectionner l'État Déclencheur",
-        "description": "Sélectionnez l'état qui incrémentera le compteur. Vous pouvez aussi saisir une valeur personnalisée.",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État à Surveiller",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Ajouter un autre déclencheur ?"
         }
       },
@@ -54,9 +54,9 @@
       },
       "another_trigger_state": {
         "title": "Sélectionner l'État Déclencheur",
-        "description": "Sélectionnez l'état pour le déclencheur supplémentaire. Vous pouvez aussi saisir une valeur personnalisée.",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État à Surveiller",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Ajouter un autre déclencheur ?"
         }
       },
@@ -134,9 +134,9 @@
       },
       "trigger_state": {
         "title": "Sélectionner l'État Déclencheur",
-        "description": "Sélectionnez l'état qui incrémentera le compteur. Vous pouvez aussi saisir une valeur personnalisée.",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État Déclencheur",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Surveiller une entité supplémentaire ?"
         }
       },
@@ -150,9 +150,9 @@
       },
       "new_another_trigger_state": {
         "title": "Sélectionner l'État de l'Entité Supplémentaire",
-        "description": "Sélectionnez l'état qui incrémentera le compteur. Vous pouvez aussi saisir une valeur personnalisée.",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État à Surveiller",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Surveiller une entité supplémentaire ?"
         }
       },
@@ -207,9 +207,9 @@
       },
       "edit_trigger_state": {
         "title": "Modifier l'État Déclencheur",
-        "description": "Modification du compteur : {counter_name}\n\nSélectionnez le nouvel état déclencheur. Vous pouvez aussi saisir une valeur personnalisée :",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État Déclencheur",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Surveiller une entité supplémentaire ?"
         }
       },
@@ -223,9 +223,9 @@
       },
       "edit_another_trigger_state": {
         "title": "Sélectionner l'État de l'Entité Supplémentaire",
-        "description": "Modification du compteur : {counter_name}\n\nSélectionnez l'état qui incrémentera le compteur. Vous pouvez aussi saisir une valeur personnalisée :",
+        "description": "Choisissez l’état ou le type d’événement (Ring : motion ou ring pour ding). Chaque nouvel événement correspondant ajoute un. Les compteurs d’événements utilisent OR et ne mesurent pas de durée.",
         "data": {
-          "trigger_state": "État à Surveiller",
+          "trigger_state": "État ou type d’événement",
           "add_another": "Surveiller une entité supplémentaire ?"
         }
       },

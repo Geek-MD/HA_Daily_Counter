@@ -38,9 +38,9 @@
       },
       "first_trigger_state": {
         "title": "Selecionar Estado do Acionador",
-        "description": "Selecione o estado que irá incrementar o contador. Também pode digitar um valor personalizado.",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado a Monitorizar",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Adicionar outro acionador?"
         }
       },
@@ -54,9 +54,9 @@
       },
       "another_trigger_state": {
         "title": "Selecionar Estado do Acionador",
-        "description": "Selecione o estado para o acionador adicional. Também pode digitar um valor personalizado.",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado a Monitorizar",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Adicionar outro acionador?"
         }
       },
@@ -134,9 +134,9 @@
       },
       "trigger_state": {
         "title": "Selecionar Estado do Acionador",
-        "description": "Selecione o estado que irá incrementar o contador. Também pode digitar um valor personalizado.",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado do Acionador",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Monitorizar uma entidade adicional?"
         }
       },
@@ -150,9 +150,9 @@
       },
       "new_another_trigger_state": {
         "title": "Selecionar Estado da Entidade Adicional",
-        "description": "Selecione o estado que irá incrementar o contador. Também pode digitar um valor personalizado.",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado a Monitorizar",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Monitorizar uma entidade adicional?"
         }
       },
@@ -207,9 +207,9 @@
       },
       "edit_trigger_state": {
         "title": "Editar Estado do Acionador",
-        "description": "A editar contador: {counter_name}\n\nSelecione o novo estado do acionador. Também pode digitar um valor personalizado:",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado do Acionador",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Monitorizar uma entidade adicional?"
         }
       },
@@ -223,9 +223,9 @@
       },
       "edit_another_trigger_state": {
         "title": "Selecionar Estado da Entidade Adicional",
-        "description": "A editar contador: {counter_name}\n\nSelecione o estado que irá incrementar o contador. Também pode digitar um valor personalizado:",
+        "description": "Selecione o estado ou o tipo de evento (Ring: motion ou ring para ding). Cada novo evento correspondente soma um. Contadores de eventos usam OR e não medem tempo de uso.",
         "data": {
-          "trigger_state": "Estado a Monitorizar",
+          "trigger_state": "Estado ou tipo de evento",
           "add_another": "Monitorizar uma entidade adicional?"
         }
       },

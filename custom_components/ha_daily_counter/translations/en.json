@@ -43,9 +43,9 @@
       },
       "first_trigger_state": {
         "title": "Select Trigger State",
-        "description": "Select the state that will increment the counter. You can also type a custom value.",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "State to Monitor",
+          "trigger_state": "State or event type",
           "add_another": "Add another trigger?"
         }
       },
@@ -59,9 +59,9 @@
       },
       "another_trigger_state": {
         "title": "Select Trigger State",
-        "description": "Select the state for the additional trigger. You can also type a custom value.",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "State to Monitor",
+          "trigger_state": "State or event type",
           "add_another": "Add another trigger?"
         }
       },
@@ -139,9 +139,9 @@
       },
       "trigger_state": {
         "title": "Select Trigger State",
-        "description": "Select the state that will increment the counter. You can also type a custom value.",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "Trigger State",
+          "trigger_state": "State or event type",
           "add_another": "Monitor an additional entity?"
         }
       },
@@ -155,9 +155,9 @@
       },
       "new_another_trigger_state": {
         "title": "Select State for Additional Entity",
-        "description": "Select the state that will increment the counter. You can also type a custom value.",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "State to Monitor",
+          "trigger_state": "State or event type",
           "add_another": "Monitor an additional entity?"
         }
       },
@@ -212,9 +212,9 @@
       },
       "edit_trigger_state": {
         "title": "Edit Trigger State",
-        "description": "Editing counter: {counter_name}\n\nSelect the new trigger state. You can also type a custom value:",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "Trigger State",
+          "trigger_state": "State or event type",
           "add_another": "Monitor an additional entity?"
         }
       },
@@ -228,9 +228,9 @@
       },
       "edit_another_trigger_state": {
         "title": "Select State for Additional Entity",
-        "description": "Editing counter: {counter_name}\n\nSelect the state that will increment the counter. You can also type a custom value:",
+        "description": "Choose the target state or, for an event entity, the event type (Ring: motion or ring for ding). Each new matching event counts once. Event counters use OR logic and do not measure usage time.",
         "data": {
-          "trigger_state": "State to Monitor",
+          "trigger_state": "State or event type",
           "add_another": "Monitor an additional entity?"
         }
       },
