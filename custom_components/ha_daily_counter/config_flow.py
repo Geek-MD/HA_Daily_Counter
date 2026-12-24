@@ -78,6 +78,7 @@ def _max_changes_selector() -> NumberSelector:
 
 # Domain options for entity filtering
 DOMAIN_OPTIONS = [
+    SelectOptionDict(value="event", label="Event (Ring motion / ding)"),
     SelectOptionDict(value="binary_sensor", label="Binary Sensor"),
     SelectOptionDict(value="sensor", label="Sensor"),
     SelectOptionDict(value="switch", label="Switch"),
@@ -97,6 +98,21 @@ DOMAIN_OPTIONS = [
 def _state_selector(entity_id: str) -> StateSelector:
     """Return Home Assistant's dynamic state selector for an entity."""
     return StateSelector(StateSelectorConfig(entity_id=entity_id))
+
+
+def _trigger_selector(hass: Any, entity_id: str) -> StateSelector | SelectSelector:
+    """Offer event types rather than the timestamp stored by event entities."""
+    if not entity_id.startswith("event."):
+        return _state_selector(entity_id)
+    state = hass.states.get(entity_id)
+    event_types = state.attributes.get("event_types", []) if state else []
+    return SelectSelector(
+        SelectSelectorConfig(
+            options=[value for value in event_types if isinstance(value, str)],
+            custom_value=True,
+            mode=SelectSelectorMode.DROPDOWN,
+        )
+    )
 
 
 class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[call-arg]
@@ -221,8 +237,8 @@ class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[cal
 
         data_schema = probatio.Schema(
             {
-                probatio.Required(ATTR_TRIGGER_STATE): _state_selector(
-                    self._current_trigger_entity
+                probatio.Required(ATTR_TRIGGER_STATE): _trigger_selector(
+                    self.hass, self._current_trigger_entity
                 ),
                 probatio.Optional("add_another", default=False): bool,
             }
@@ -278,7 +294,9 @@ class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[cal
             ),
         }
         if is_first_additional:
-            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(LOGIC_OPTIONS)
+            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(
+                ["OR"] if self._domain_filter == "event" else LOGIC_OPTIONS
+            )
 
         return self.async_show_form(
             step_id="another_trigger",
@@ -313,8 +331,8 @@ class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[cal
 
         data_schema = probatio.Schema(
             {
-                probatio.Required(ATTR_TRIGGER_STATE): _state_selector(
-                    self._current_trigger_entity
+                probatio.Required(ATTR_TRIGGER_STATE): _trigger_selector(
+                    self.hass, self._current_trigger_entity
                 ),
                 probatio.Optional("add_another", default=False): bool,
             }
@@ -389,6 +407,10 @@ class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[cal
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose optional diagnostic and usage-time entities."""
+        if self._domain_filter == "event":
+            self._track_usage_time = False
+            if user_input is not None:
+                user_input = {**user_input, CONF_TRACK_USAGE_TIME: False}
         if user_input is not None:
             self._diagnostic = user_input.get(CONF_DIAGNOSTIC, False)
             self._track_usage_time = user_input.get(CONF_TRACK_USAGE_TIME, False)
@@ -403,9 +425,15 @@ class FlowHandler(config_entries.ConfigFlow, domain=DOMAIN):  # type: ignore[cal
                     probatio.Optional(
                         CONF_DIAGNOSTIC, default=self._diagnostic
                     ): bool,
-                    probatio.Optional(
-                        CONF_TRACK_USAGE_TIME, default=self._track_usage_time
-                    ): bool,
+                    **(
+                        {}
+                        if self._domain_filter == "event"
+                        else {
+                            probatio.Optional(
+                                CONF_TRACK_USAGE_TIME, default=self._track_usage_time
+                            ): bool,
+                        }
+                    ),
                 }
             ),
         )
@@ -632,8 +660,8 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             step_id="trigger_state",
             data_schema=probatio.Schema(
                 {
-                    probatio.Required("trigger_state"): _state_selector(
-                        self._new_counter_current_entity
+                    probatio.Required("trigger_state"): _trigger_selector(
+                        self.hass, self._new_counter_current_entity
                     ),
                     probatio.Optional("add_another", default=False): bool,
                 }
@@ -672,7 +700,9 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             ),
         }
         if is_first_additional:
-            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(LOGIC_OPTIONS)
+            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(
+                ["OR"] if self._new_counter_domain == "event" else LOGIC_OPTIONS
+            )
 
         return self.async_show_form(
             step_id="new_another_trigger",
@@ -700,8 +730,8 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             step_id="new_another_trigger_state",
             data_schema=probatio.Schema(
                 {
-                    probatio.Required(ATTR_TRIGGER_STATE): _state_selector(
-                        self._new_counter_current_entity
+                    probatio.Required(ATTR_TRIGGER_STATE): _trigger_selector(
+                        self.hass, self._new_counter_current_entity
                     ),
                     probatio.Optional("add_another", default=False): bool,
                 }
@@ -776,6 +806,10 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose optional entities for a new counter."""
+        if self._new_counter_domain == "event":
+            self._new_counter_track_usage_time = False
+            if user_input is not None:
+                user_input = {**user_input, CONF_TRACK_USAGE_TIME: False}
         if user_input is not None:
             self._new_counter_diagnostic = user_input.get(CONF_DIAGNOSTIC, False)
             self._new_counter_track_usage_time = user_input.get(
@@ -792,10 +826,15 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                     probatio.Optional(
                         CONF_DIAGNOSTIC, default=self._new_counter_diagnostic
                     ): bool,
-                    probatio.Optional(
-                        CONF_TRACK_USAGE_TIME,
-                        default=self._new_counter_track_usage_time,
-                    ): bool,
+                    **(
+                        {}
+                        if self._new_counter_domain == "event"
+                        else {
+                            probatio.Optional(
+                                CONF_TRACK_USAGE_TIME, default=self._new_counter_track_usage_time
+                            ): bool,
+                        }
+                    ),
                 }
             ),
         )
@@ -970,8 +1009,8 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             step_id="edit_trigger_state",
             data_schema=probatio.Schema(
                 {
-                    probatio.Required(ATTR_TRIGGER_STATE): _state_selector(
-                        self._editing_current_entity
+                    probatio.Required(ATTR_TRIGGER_STATE): _trigger_selector(
+                        self.hass, self._editing_current_entity
                     ),
                     probatio.Optional("add_another", default=False): bool,
                 }
@@ -1010,7 +1049,9 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             ),
         }
         if is_first_additional:
-            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(LOGIC_OPTIONS)
+            schema_dict[probatio.Optional("logic", default="OR")] = probatio.In(
+                ["OR"] if self._editing_domain == "event" else LOGIC_OPTIONS
+            )
 
         return self.async_show_form(
             step_id="edit_another_trigger",
@@ -1038,8 +1079,8 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
             step_id="edit_another_trigger_state",
             data_schema=probatio.Schema(
                 {
-                    probatio.Required(ATTR_TRIGGER_STATE): _state_selector(
-                        self._editing_current_entity
+                    probatio.Required(ATTR_TRIGGER_STATE): _trigger_selector(
+                        self.hass, self._editing_current_entity
                     ),
                     probatio.Optional("add_another", default=False): bool,
                 }
@@ -1123,6 +1164,10 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Choose optional entities while editing a counter."""
+        if self._editing_domain == "event":
+            self._editing_track_usage_time = False
+            if user_input is not None:
+                user_input = {**user_input, CONF_TRACK_USAGE_TIME: False}
         if user_input is not None:
             self._editing_diagnostic = user_input.get(CONF_DIAGNOSTIC, False)
             self._editing_track_usage_time = user_input.get(
@@ -1140,10 +1185,15 @@ class OptionsFlowHandler(config_entries.OptionsFlow):
                     probatio.Optional(
                         CONF_DIAGNOSTIC, default=self._editing_diagnostic
                     ): bool,
-                    probatio.Optional(
-                        CONF_TRACK_USAGE_TIME,
-                        default=self._editing_track_usage_time,
-                    ): bool,
+                    **(
+                        {}
+                        if self._editing_domain == "event"
+                        else {
+                            probatio.Optional(
+                                CONF_TRACK_USAGE_TIME, default=self._editing_track_usage_time
+                            ): bool,
+                        }
+                    ),
                 }
             ),
             description_placeholders={

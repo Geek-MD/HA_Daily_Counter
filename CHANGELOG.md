@@ -5,6 +5,17 @@ All notable changes to HA Daily Counter will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2026-11-10
+
+### Added
+- Support device event entities (`event.*`) as counter triggers, including Ring motion and ding. The trigger selector lists the entity's supported event types instead of its timestamp state; Ring ding uses the `ring` type.
+- Support event selection in initial setup, additional triggers, and counter options. Event counters use OR logic and retain reset cycles, per-cycle limits, manual resets, and source-device links.
+- Add event occurrence tests covering repeated types, mismatches, attribute updates, initial states, restored timestamps, unavailable sources, and invalid timestamps.
+
+### Changed
+- Hide usage-time tracking for event counters because events have no sustained active state. Existing state-based counters retain their behavior and unique IDs.
+- Update configuration translations and document how to select Ring events.
+
 ## [1.9.2] - 2026-11-10
 
 ### Fixed

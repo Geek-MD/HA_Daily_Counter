@@ -17,7 +17,7 @@
 
 # HA Daily Counter
 
-**Version 1.9.2** restores the HA Daily Counter card in **Settings → Devices & Services → Integrations**, with access to existing entities and counter configuration. After updating, restart Home Assistant to apply the fix.
+**Version 1.10.0** adds device event entities as counter triggers, including Ring motion and ding events. Restart Home Assistant after updating.
 
 **HA Daily Counter** is a custom integration for Home Assistant that provides **automatically resettable counters** and optional **usage-time sensors**, perfect for tracking repetitive actions and how long equipment remains active. Now with **configurable reset cycles**, **multiple trigger support**, and **custom logic operators**.
 
@@ -125,6 +125,18 @@ Marketplace replaced HACS in Home Assistant 2026.11. Use these legacy instructio
    - For each additional trigger, first select the entity, then select its state from the dropdown.
    - Configure the **logic operator** (AND/OR) when adding the second trigger.
    - The same logic applies to all subsequent triggers.  
+
+### Count Ring motion and ding events
+
+1. Add HA Daily Counter, or open an existing counter's **Configure** action.
+2. Choose **Event (Ring motion / ding)** as the entity type.
+3. Select the Ring device's motion or ding entity (`event.*`). Entity names depend on your device and language; select the entity directly, without a separate device dialog.
+4. Under **State or event type**, select `motion` for movement or `ring` for a doorbell press (Ring's ding event uses the type `ring`). The list comes from the selected entity's supported event types. A custom type can be entered if the source is temporarily unavailable.
+5. Set the reset cycle, optional counting limit, and diagnostic classification as usual.
+
+Every new matching event increments the counter, including consecutive events of the same type. Attribute-only updates and restored timestamps do not count. The first update after a source was unavailable is ignored to avoid counting a restored event. Multiple event triggers use **OR**, and one source update increments at most once, even if triggers overlap. Events have no ongoing active state, so usage-time tracking is not offered for event counters. Existing state-based counters keep their AND/OR logic and usage-time options.
+
+The same support works with other Home Assistant `event.*` entities. This feature listens to event entity updates; raw event-bus types such as `zha_event` are not configured here. Ring binary sensors, if present, can still be used through **Binary Sensor** and the `on` state.
 
 ### List and reconfigure existing counters
 

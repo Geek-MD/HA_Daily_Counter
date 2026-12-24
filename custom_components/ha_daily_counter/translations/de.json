@@ -38,9 +38,9 @@
       },
       "first_trigger_state": {
         "title": "Auslöser-Zustand Auswählen",
-        "description": "Wählen Sie den Zustand aus, der den Zähler erhöht. Sie können auch einen benutzerdefinierten Wert eingeben.",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Zu Überwachender Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Weiteren Auslöser hinzufügen?"
         }
       },
@@ -54,9 +54,9 @@
       },
       "another_trigger_state": {
         "title": "Auslöser-Zustand Auswählen",
-        "description": "Wählen Sie den Zustand für den weiteren Auslöser. Sie können auch einen benutzerdefinierten Wert eingeben.",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Zu Überwachender Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Weiteren Auslöser hinzufügen?"
         }
       },
@@ -134,9 +134,9 @@
       },
       "trigger_state": {
         "title": "Auslöser-Zustand Auswählen",
-        "description": "Wählen Sie den Zustand aus, der den Zähler erhöht. Sie können auch einen benutzerdefinierten Wert eingeben.",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Auslöser-Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Eine weitere Entität überwachen?"
         }
       },
@@ -150,9 +150,9 @@
       },
       "new_another_trigger_state": {
         "title": "Zustand der Weiteren Entität Auswählen",
-        "description": "Wählen Sie den Zustand aus, der den Zähler erhöht. Sie können auch einen benutzerdefinierten Wert eingeben.",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Zu Überwachender Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Eine weitere Entität überwachen?"
         }
       },
@@ -207,9 +207,9 @@
       },
       "edit_trigger_state": {
         "title": "Auslöser-Zustand Bearbeiten",
-        "description": "Zähler wird bearbeitet: {counter_name}\n\nNeuen Auslöser-Zustand auswählen. Sie können auch einen benutzerdefinierten Wert eingeben:",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Auslöser-Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Eine weitere Entität überwachen?"
         }
       },
@@ -223,9 +223,9 @@
       },
       "edit_another_trigger_state": {
         "title": "Zustand der Weiteren Entität Auswählen",
-        "description": "Zähler wird bearbeitet: {counter_name}\n\nWählen Sie den Zustand aus, der den Zähler erhöht. Sie können auch einen benutzerdefinierten Wert eingeben:",
+        "description": "Wähle den Zustand oder Ereignistyp (Ring: motion oder ring für ding). Jedes neue passende Ereignis zählt einmal. Ereigniszähler verwenden OR und messen keine Nutzungsdauer.",
         "data": {
-          "trigger_state": "Zu Überwachender Zustand",
+          "trigger_state": "Zustand oder Ereignistyp",
           "add_another": "Eine weitere Entität überwachen?"
         }
       },

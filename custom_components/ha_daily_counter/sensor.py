@@ -39,7 +39,7 @@ from .counting import can_increment
 from .device_link import source_registry_update_requires_sync, sync_device_link
 from .entity_cache import cache_entity, rekey_cached_entity, remove_cached_entity
 from .reset import current_period_start, next_reset_time
-from .trigger import entered_target_state
+from .trigger import entered_target_state, event_trigger_matches
 from .usage_sensor import HAUsageTimeEntity
 from .usage_time import usage_time_cache_key
 
@@ -375,6 +375,21 @@ class HADailyCounterEntity(SensorEntity, RestoreEntity):
 
         old_state = event.data.get("old_state")
         changed_entity: str = event.data.get("entity_id", "")
+
+        if changed_entity.startswith("event."):
+            if any(
+                trigger.get("entity") == changed_entity
+                and event_trigger_matches(
+                    old_state.state if old_state else None,
+                    new_state.state,
+                    new_state.attributes.get("event_type"),
+                    trigger.get("state", ""),
+                    old_state.last_updated if old_state else None,
+                )
+                for trigger in self._triggers_list
+            ):
+                self._increment_counter("OR")
+            return
 
         if self._logic == "AND":
             # All triggers must be satisfied at the same time.
